@@ -37,7 +37,6 @@ const PORTFOLIO = {
       "I work on FEM, co-simulation in MATLAB/Simulink and CAD design. " +
       "This site shows my Master's thesis at MENCK and a selection of my CAD projects.",
     email: "pdvnkrishna@gmail.com",
-    phone: "+49 15781513266",          // delete this line to hide your number
     linkedin: "https://www.linkedin.com/in/krishna-panja-24a368194",
   },
 
