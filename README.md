@@ -18,6 +18,15 @@ If the page goes blank after an edit, there is usually a missing comma or quote 
 
 To check your changes before uploading, open `index.html` in your browser.
 
+## Message box (contact form)
+
+The "Send me a message" box sends messages to your email through Web3Forms (free for 250 messages a month).
+
+1. Go to https://web3forms.com, enter your email address and request an access key. It arrives by email.
+2. In `content.js`, paste the key into `contactForm: { accessKey: "PASTE-KEY-HERE" }`.
+3. Upload or commit `content.js`. The box appears on the site; it stays hidden while the key is empty.
+4. Send yourself a test message from the live site.
+
 ## Putting it on GitHub Pages
 
 1. Create a repository, for example `portfolio`, or `<your-username>.github.io` for the main address.

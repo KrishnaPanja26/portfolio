@@ -26,6 +26,9 @@
      { image: { src, caption, credit, creditUrl } } → one picture
      { legend: [{ color: "#b22", label: "Red", text: "..." }] }
      { flow: ["step", "step"], start: "...", loop: "..." } → process chart
+
+   A section can hold  projects: [ ]  (with pictures) or  entries: [ ]
+   (a simple dated list, like Education).
    ===================================================================== */
 
 const PORTFOLIO = {
@@ -38,6 +41,14 @@ const PORTFOLIO = {
       "This site shows my Master's thesis at MENCK and a selection of my CAD projects.",
     email: "pdvnkrishna@gmail.com",
     linkedin: "https://www.linkedin.com/in/krishna-panja-24a368194",
+
+    // Message box in the Contact section. Messages arrive in your email inbox.
+    // 1. Go to https://web3forms.com, enter your email, and you get an access key by email.
+    // 2. Paste the key between the quotes below. The box stays hidden until a key is here.
+    contactForm: {
+      accessKey: "",
+      subject: "New message from your portfolio website",
+    },
   },
 
   sections: [
@@ -417,6 +428,33 @@ end` },
               "<b>Mirror and pattern:</b> working elements arranged symmetrically",
               "<b>Assembly constraints:</b> all components connected into one functional assembly",
             ] },
+          ],
+        },
+      ],
+    },
+
+    /* ------------------------------------------------------------------
+       SECTION 3: EDUCATION
+       Each { ... } is one degree. Copy a block to add one, delete to remove.
+       ------------------------------------------------------------------ */
+    {
+      id: "education",
+      title: "Education",
+      entries: [
+        {
+          dates: "",   // e.g. "2023 – 2025"
+          title: "M.Eng. Renewable Energy Systems",
+          place: "Hochschule Nordhausen, Germany",
+          body: [
+            "Master's thesis at MENCK GmbH: <a href=\"#offshore-hammer\">Contact mechanics and structural dynamics of the impulse offshore hammer</a>",
+          ],
+        },
+        {
+          dates: "",   // e.g. "2016 – 2020"
+          title: "B.Eng. Mechanical Engineering",
+          place: "JNTU Kakinada, India",
+          body: [
+            "Bachelor's thesis: <a href=\"#weed-removal\">Weed removal machine</a>",
           ],
         },
       ],

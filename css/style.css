@@ -282,11 +282,47 @@ table.kv tr:first-child th, table.kv tr:first-child td { border-top: 1.5px solid
 .steps > li > figure.single { max-width: 900px; }
 .method h4.step-title { font-size: 1.35rem; margin: 0 0 .75rem; }
 
+/* ---------- Education (dated list) ---------- */
+.entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.entries > li {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: .25rem clamp(2rem, 5vw, 4.5rem);
+  padding: 1.4rem 0; border-bottom: 1px solid var(--rule);
+}
+.entry-dates { margin: 0; font: 500 1.1rem/1.4 var(--display); color: var(--blue); }
+.entry-main h3 { font-size: 1.45rem; font-weight: 600; }
+.entry-place { margin: .25rem 0 .6rem; color: var(--muted); font-size: 1.05rem; }
+.entry-main .prose p:last-child { margin-bottom: 0; }
+
 /* ---------- Footer ---------- */
 .footer { padding-bottom: 3rem; }
 .footer-contact { padding-top: clamp(2.5rem, 6vw, 4rem); border-top: 1.5px solid var(--ink); }
 .footer h2 { font-size: clamp(2.2rem, 4.5vw, 3rem); font-weight: 700; }
 .footer .contact-row { margin-top: 1rem; }
+.footer-contact.has-form {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--gap) clamp(2rem, 5vw, 4.5rem); align-items: start;
+}
+.contact-text { margin: .75rem 0 0; font-size: 1.1rem; max-width: 40ch; }
+
+/* Message box */
+.message-form { border: 1.5px solid var(--blue); padding: clamp(1rem, 3vw, 1.6rem); }
+.message-form h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 1rem; }
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-size: .9rem; font-weight: 500; margin-bottom: .3rem; }
+.field input, .field textarea {
+  width: 100%; font: inherit; color: var(--ink);
+  padding: .6rem .7rem; border: 1px solid #8f99a6; border-radius: 2px; background: #fff;
+}
+.field textarea { resize: vertical; min-height: 8rem; }
+.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 0; border-color: var(--blue); }
+.message-form button { font: inherit; font-weight: 500; cursor: pointer; }
+.message-form button:disabled { opacity: .6; cursor: progress; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-status { margin: .8rem 0 0; font-weight: 500; min-height: 1.6em; }
+.form-status.ok { color: #1d6b34; }
+.form-status.error { color: #a4262c; }
+.form-note { font-size: .85rem; color: var(--muted); margin: .3rem 0 0; }
 .credits { margin-top: 2.5rem; max-width: 72ch; }
 .credits h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: .4rem; }
 .credits ul { margin: 0; padding-left: 1.1rem; font-size: .92rem; color: var(--muted); }
@@ -307,6 +343,7 @@ dialog.zoom .close { font: 500 1rem var(--text); border: 1.5px solid var(--blue)
 @media (max-width: 900px) {
   .hero, .section-head, .project-head { grid-template-columns: minmax(0, 1fr); }
   .section-head .prose, .skills { grid-column: 1; }
+  .footer-contact.has-form, .entries > li { grid-template-columns: minmax(0, 1fr); }
   .gallery.cols-3 { --cols: 2; }
 }
 @media (max-width: 600px) {
@@ -328,3 +365,5 @@ dialog.zoom .close { font: 500 1rem var(--text); border: 1.5px solid var(--blue)
   .topbar, dialog.zoom { display: none; }
   .section { break-before: page; }
 }
+.entry-dates:empty { display: none; }
+.entry-dates:empty + .entry-main { grid-column: 1 / -1; }

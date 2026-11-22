@@ -88,7 +88,7 @@
 
   // Position numbers run across all sections, like a parts list.
   const all = [];
-  P.sections.forEach((s) => s.projects.forEach((p) => all.push({ p, s })));
+  P.sections.forEach((s) => (s.projects || []).forEach((p) => all.push({ p, s })));
   all.forEach((x, i) => { x.p._pos = i + 1; x.p.id = x.p.id || `project-${i + 1}`; });
 
   function project(p) {
@@ -133,8 +133,50 @@
           ${s.intro && s.intro.length ? `<div class="prose">${blocks(s.intro)}</div>` : ""}
           ${skills}
         </div>
-        ${s.projects.map(project).join("")}
+        ${(s.projects || []).map(project).join("")}
+        ${entries(s.entries)}
       </section>`;
+  }
+
+  // Simple dated list, used for Education
+  function entries(list) {
+    if (!list || !list.length) return "";
+    return `<ol class="entries">${list.map((e) => `
+      <li>
+        <p class="entry-dates">${e.dates || ""}</p>
+        <div class="entry-main">
+          <h3>${e.title}</h3>
+          ${e.place ? `<p class="entry-place">${e.place}</p>` : ""}
+          ${e.body ? `<div class="prose">${blocks(e.body)}</div>` : ""}
+        </div>
+      </li>`).join("")}
+    </ol>`;
+  }
+
+  // Message box (Web3Forms). Hidden until an access key is set in content.js.
+  function messageForm() {
+    const f = person.contactForm;
+    if (!f || !f.accessKey) return "";
+    return `
+      <form class="message-form" novalidate>
+        <h3>Send me a message</h3>
+        <div class="field">
+          <label for="mf-name">Your name</label>
+          <input id="mf-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="mf-email">Your email</label>
+          <input id="mf-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="mf-message">Message</label>
+          <textarea id="mf-message" name="message" rows="6" required></textarea>
+        </div>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn primary" type="submit">Send message</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="form-note">Your message goes straight to my inbox through Web3Forms. I only use your details to reply to you.</p>
+      </form>`;
   }
 
   const person = P.person;
@@ -143,6 +185,7 @@
     person.linkedin && `<a class="btn" href="${esc(person.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
     person.phone && `<a class="btn" href="tel:${esc(person.phone.replace(/\s+/g, ""))}">${esc(person.phone)}</a>`,
   ].filter(Boolean).join("");
+  const form = messageForm();
 
   const partsList = `
     <div class="parts">
@@ -180,9 +223,15 @@
       ${P.sections.map(section).join("")}
     </main>
     <footer class="footer" id="contact">
-      <div class="footer-contact">
-        <h2>Contact</h2>
-        <div class="contact-row">${contact}</div>
+      <div class="footer-contact${form ? " has-form" : ""}">
+        <div>
+          <h2>Contact</h2>
+          <p class="contact-text">${form
+            ? "Write to me with the form, or reach me by email or on LinkedIn."
+            : "Reach me by email or on LinkedIn."}</p>
+          <div class="contact-row">${contact}</div>
+        </div>
+        ${form}
       </div>
       ${credits.length ? `
       <div class="credits">
@@ -214,6 +263,51 @@
     }
   });
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+  // Message box: send to Web3Forms and show the result on the page
+  const mf = app.querySelector(".message-form");
+  if (mf) {
+    const status = mf.querySelector(".form-status");
+    const button = mf.querySelector("button[type=submit]");
+    mf.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      status.className = "form-status";
+      if (!mf.checkValidity()) {
+        const bad = mf.querySelector(":invalid");
+        status.textContent = bad && bad.type === "email"
+          ? "Enter a valid email address so I can reply."
+          : "Fill in your name, email and message.";
+        status.classList.add("error");
+        if (bad) bad.focus();
+        return;
+      }
+      const data = Object.fromEntries(new FormData(mf));
+      if (data.botcheck) return;            // filled in by a spam bot
+      delete data.botcheck;
+      data.access_key = person.contactForm.accessKey;
+      data.subject = person.contactForm.subject || "New message from your portfolio website";
+      data.from_name = "Portfolio website";
+      button.disabled = true;
+      status.textContent = "Sending…";
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.success) throw new Error(json.message || res.status);
+        mf.reset();
+        status.textContent = "Message sent. Thank you, I'll reply by email.";
+        status.classList.add("ok");
+      } catch (err) {
+        status.textContent = `Your message couldn't be sent. Please email me at ${person.email || "the address above"}.`;
+        status.classList.add("error");
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
 
   // The page is built by script, so jump to a #link after building it
   if (location.hash) {
