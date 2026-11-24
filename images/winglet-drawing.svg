@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 760" width="820" height="760" font-family="Barlow, 'Helvetica Neue', Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,1.8 L10,5 L0,8.2 z" fill="#00509b"/></marker></defs>
+<rect x="0" y="0" width="820" height="760" fill="#fff"/>
+<rect x="8" y="8" width="804" height="744" fill="none" stroke="#00509b" stroke-width="1.5"/>
+<polygon points="150.0,560.0 270.2,189.0 355.4,124.5 495.8,189.6 618.0,560.0 355.4,519.7" fill="#fff6c2" stroke="#18202b" stroke-width="2" stroke-linejoin="round"/>
+<line x1="355.4" y1="550.9" x2="355.4" y2="93.3" stroke="#18202b" stroke-width="0.8" stroke-dasharray="14 3 3 3"/>
+<line x1="266.5" y1="187.8" x2="234.3" y2="177.4" stroke="#00509b" stroke-width="0.7"/>
+<line x1="146.3" y1="558.8" x2="114.1" y2="548.4" stroke="#00509b" stroke-width="0.7"/>
+<line x1="240.5" y1="179.4" x2="120.3" y2="550.4" stroke="#00509b" stroke-width="0.9" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="169.9" y="361.5" font-size="15" font-weight="500" fill="#00509b" text-anchor="middle" dominant-baseline="middle" transform="rotate(-72.05 169.9 361.5)">150</text>
+<line x1="353.0" y1="121.4" x2="332.7" y2="94.4" stroke="#00509b" stroke-width="0.7"/>
+<line x1="267.8" y1="185.9" x2="247.4" y2="158.9" stroke="#00509b" stroke-width="0.7"/>
+<line x1="336.6" y1="99.6" x2="251.4" y2="164.1" stroke="#00509b" stroke-width="0.9" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="287.3" y="123.1" font-size="15" font-weight="500" fill="#00509b" text-anchor="middle" dominant-baseline="middle" transform="rotate(-37.11 287.3 123.1)">40</text>
+<line x1="497.5" y1="186.1" x2="511.7" y2="155.4" stroke="#00509b" stroke-width="0.7"/>
+<line x1="357.0" y1="121.0" x2="371.3" y2="90.3" stroke="#00509b" stroke-width="0.7"/>
+<line x1="509.0" y1="161.3" x2="368.5" y2="96.2" stroke="#00509b" stroke-width="0.9" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="443.4" y="118.8" font-size="15" font-weight="500" fill="#00509b" text-anchor="middle" dominant-baseline="middle" transform="rotate(24.88 443.4 118.8)">60</text>
+<line x1="621.7" y1="558.8" x2="653.8" y2="548.2" stroke="#00509b" stroke-width="0.7"/>
+<line x1="499.5" y1="188.4" x2="531.6" y2="177.8" stroke="#00509b" stroke-width="0.7"/>
+<line x1="647.6" y1="550.2" x2="525.5" y2="179.9" stroke="#00509b" stroke-width="0.9" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="597.0" y="361.6" font-size="15" font-weight="500" fill="#00509b" text-anchor="middle" dominant-baseline="middle" transform="rotate(71.74 597.0 361.6)">150</text>
+<line x1="351.5" y1="519.7" x2="317.7" y2="519.7" stroke="#00509b" stroke-width="0.7"/>
+<line x1="351.5" y1="124.5" x2="317.7" y2="124.5" stroke="#00509b" stroke-width="0.7"/>
+<line x1="324.2" y1="519.7" x2="324.2" y2="124.5" stroke="#00509b" stroke-width="0.9" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="313.2" y="322.1" font-size="15" font-weight="500" fill="#00509b" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.00 313.2 322.1)">152</text>
+<line x1="150.0" y1="563.9" x2="150.0" y2="608.1" stroke="#00509b" stroke-width="0.7"/>
+<line x1="355.4" y1="563.9" x2="355.4" y2="608.1" stroke="#00509b" stroke-width="0.7"/>
+<line x1="150.0" y1="601.6" x2="355.4" y2="601.6" stroke="#00509b" stroke-width="0.9" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="252.7" y="612.6" font-size="15" font-weight="500" fill="#00509b" text-anchor="middle" dominant-baseline="middle">79</text>
+<line x1="355.4" y1="563.9" x2="355.4" y2="608.1" stroke="#00509b" stroke-width="0.7"/>
+<line x1="618.0" y1="563.9" x2="618.0" y2="608.1" stroke="#00509b" stroke-width="0.7"/>
+<line x1="355.4" y1="601.6" x2="618.0" y2="601.6" stroke="#00509b" stroke-width="0.9" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="486.7" y="612.6" font-size="15" font-weight="500" fill="#00509b" text-anchor="middle" dominant-baseline="middle">101</text>
+<line x1="150.0" y1="563.9" x2="150.0" y2="649.7" stroke="#00509b" stroke-width="0.7"/>
+<line x1="618.0" y1="563.9" x2="618.0" y2="649.7" stroke="#00509b" stroke-width="0.7"/>
+<line x1="150.0" y1="643.2" x2="618.0" y2="643.2" stroke="#00509b" stroke-width="0.9" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="384.0" y="654.2" font-size="15" font-weight="500" fill="#00509b" text-anchor="middle" dominant-baseline="middle">180</text>
+<line x1="355.4" y1="560.0" x2="355.4" y2="575.6" stroke="#00509b" stroke-width="0.7"/>
+<line x1="146.1" y1="560.0" x2="39.5" y2="560.0" stroke="#00509b" stroke-width="0.7"/>
+<line x1="146.1" y1="189.0" x2="39.5" y2="189.0" stroke="#00509b" stroke-width="0.7"/>
+<line x1="46.0" y1="560.0" x2="46.0" y2="189.0" stroke="#00509b" stroke-width="0.9" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="35.0" y="374.5" font-size="15" font-weight="500" fill="#00509b" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.00 35.0 374.5)">142.7</text>
+<line x1="621.9" y1="189.6" x2="728.5" y2="189.6" stroke="#00509b" stroke-width="0.7"/>
+<line x1="621.9" y1="560.0" x2="728.5" y2="560.0" stroke="#00509b" stroke-width="0.7"/>
+<line x1="722.0" y1="189.6" x2="722.0" y2="560.0" stroke="#00509b" stroke-width="0.9" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text x="733.0" y="374.8" font-size="15" font-weight="500" fill="#00509b" text-anchor="middle" dominant-baseline="middle" transform="rotate(90.00 733.0 374.8)">142.45</text>
+<line x1="266.3" y1="189.0" x2="39.5" y2="189.0" stroke="#00509b" stroke-width="0.7"/>
+<line x1="499.7" y1="189.6" x2="728.5" y2="189.6" stroke="#00509b" stroke-width="0.7"/>
+<line x1="150.0" y1="560.0" x2="618.0" y2="560.0" stroke="#18202b" stroke-width="0.6" stroke-dasharray="10 3 2 3"/>
+<line x1="359.4" y1="519.7" x2="394.6" y2="519.7" stroke="#00509b" stroke-width="0.7"/>
+<line x1="386.6" y1="493.7" x2="386.6" y2="519.7" stroke="#00509b" stroke-width="0.9" marker-end="url(#arr)"/>
+<line x1="386.6" y1="586.0" x2="386.6" y2="560.0" stroke="#00509b" stroke-width="0.9" marker-end="url(#arr)"/>
+<text x="394.6" y="499.7" font-size="15" font-weight="500" fill="#00509b" text-anchor="start" dominant-baseline="middle">15.5</text>
+<text x="254.0" y="365.0" font-size="13" font-weight="400" fill="#55606e" text-anchor="middle" dominant-baseline="middle" transform="rotate(-72.00 254.0 365.0)">Leading edge</text>
+<text x="519.2" y="365.0" font-size="13" font-weight="400" fill="#55606e" text-anchor="middle" dominant-baseline="middle" transform="rotate(72.00 519.2 365.0)">Trailing edge</text>
+<g transform="translate(552,686)" font-size="12">
+  <rect x="0" y="0" width="260" height="66" fill="#fff" stroke="#00509b" stroke-width="1.5"/>
+  <line x1="0" y1="33" x2="260" y2="33" stroke="#00509b" stroke-opacity=".45"/>
+  <line x1="150" y1="33" x2="150" y2="66" stroke="#00509b" stroke-opacity=".45"/>
+  <text x="8" y="12" fill="#00509b" font-size="10">Part</text><text x="8" y="26" fill="#18202b" font-size="14" font-weight="600">Winglet, flat pattern</text>
+  <text x="8" y="45" fill="#00509b" font-size="10">Units</text><text x="8" y="59" fill="#18202b" font-size="13">mm</text>
+  <text x="158" y="45" fill="#00509b" font-size="10">Quantity</text><text x="158" y="59" fill="#18202b" font-size="13">2</text>
+</g>
+</svg>

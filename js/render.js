@@ -98,7 +98,7 @@
     const body = p.body ? `<div class="prose body">${blocks(p.body)}</div>` : "";
     const method = p.method && p.method.length ? `
       <details class="method">
-        <summary><span class="open-label">Read the full method</span><span class="close-label">Hide the method</span>
+        <summary><span class="open-label">${p.methodLabel || "Read the full method"}</span><span class="close-label">${p.methodCloseLabel || "Hide the method"}</span>
           <span class="count">${p.method.length} steps</span></summary>
         <ol class="steps">${p.method.map((st) => `
           <li><h4 class="step-title">${st.title}</h4>${blocks(st.body)}</li>`).join("")}

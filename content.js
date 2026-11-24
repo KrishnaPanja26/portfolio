@@ -434,7 +434,127 @@ end` },
     },
 
     /* ------------------------------------------------------------------
-       SECTION 3: EDUCATION
+       SECTION 3: BUILD PROJECTS
+       ------------------------------------------------------------------ */
+    {
+      id: "build",
+      title: "Build projects",
+      intro: [],
+      projects: [
+        {
+          id: "rc-flying-wing",
+          short: "RC flying wing",
+          software: "Hand-built",
+          thumb: "images/rc-wing-field.jpg",
+          title: "Radio-controlled flying wing",
+          subtitle: "Tailless swept wing built at the RC Delta Wing Aircraft workshop, with winglets, elevons and an electric pusher motor",
+          facts: [
+            ["Type", "Tailless swept flying wing"],
+            ["Material", "Corrugated polypropylene sheet"],
+            ["Propulsion", "Brushless motor, pusher layout"],
+            ["Control", "2 elevons for pitch and roll"],
+            ["Workshop", "RC Delta Wing Aircraft, SRKR College of Engineering, Bhimavaram"],
+            ["Date", "29–30 January 2019"],
+            ["Span (estimated)", "≈ 1.0 m"],
+          ],
+          summary: [
+            "A radio-controlled flying wing that I built in a team during a two-day RC Delta Wing Aircraft workshop at SRKR College of Engineering, Bhimavaram, in January 2019. " +
+            "The workshop was organised by SANKETA'19 (SRKR College of Engineering) and Anvira Edustation, Mumbai. " +
+            "The aircraft has no tail: the swept wing, the winglets at the tips and two elevons give it stability and control. " +
+            "The airframe is cut from corrugated polypropylene sheet, and an electric motor at the trailing edge pushes it forward.",
+            // Add here if you like: what you did yourself and how it flew.
+          ],
+          images: [
+            { src: "images/rc-wing-field.jpg", caption: "The finished flying wing on the field" },
+            { src: "images/rc-wing-electronics.jpg", caption: "Setting up the electronics with the transmitter: battery, ESC, receiver, two elevon servos and the pusher motor" },
+            { src: "images/rc-certificate.jpg", caption: "Certificate of participation, RC Delta Wing Aircraft workshop, 29–30 January 2019 (certificate number and signature blurred)" },
+          ],
+          body: [
+            { image: { src: "images/flying-wing-planform.svg", caption: "Top view with the estimated neutral point and balance point. Dimensions estimated from the photos." } },
+            { heading: "How it stays stable without a tail" },
+            { list: [
+              "<b>Pitch:</b> a normal aircraft uses its tailplane for pitch stability. A flying wing gets it from the position of its centre of gravity (CG), which must sit ahead of the neutral point. Because the wing is swept back, the wing tips lie behind the CG and work like a small tailplane. Flying wings are normally flown with the elevons trimmed slightly up (reflex) to balance the nose-down moment of the wing.",
+              "<b>Yaw:</b> there is no fin, so the winglets act as vertical stabilisers. On a swept wing they sit well behind the CG, so they have a long lever arm and turn the nose back into the airflow after a disturbance.",
+              "<b>Roll:</b> sweep has a stabilising effect similar to dihedral. In a sideslip the leading wing meets the air more directly, produces more lift and rolls the aircraft back towards level.",
+              "<b>Control:</b> each elevon has its own servo. Both moving together change pitch, and moving in opposite directions they roll the aircraft. The transmitter mixes the two commands (elevon mixing).",
+              "<b>Pusher motor:</b> the motor sits at the centre of the trailing edge. The wing gets clean air at the front, and the motor and propeller are protected at the back in a nose-first landing.",
+            ] },
+            { heading: "Materials and build" },
+            { list: [
+              "<b>Corrugated polypropylene sheet:</b> cheap, tough and waterproof, and easy to cut, score and fold. The flutes run along the span, which stiffens the wing in bending.",
+              "<b>Leading edge:</b> covered with tape to protect it against knocks.",
+              "<b>Winglets:</b> cut from the same sheet using the flat pattern below. The 180 mm root edge matches the wing-tip chord.",
+              "<b>Electronics:</b> brushless outrunner motor on a wooden mount, electronic speed controller (ESC), LiPo battery, receiver, two micro servos with pushrods and control horns, and a radio transmitter.",
+            ] },
+            { image: { src: "images/winglet-drawing.svg", caption: "Winglet flat pattern, redrawn from the original hand sketch (mm)" } },
+            { heading: "Estimated design data" },
+            { note: "No measurements were recorded during the workshop. These values are reconstructed from the photos, using the 180 mm winglet root (equal to the tip chord) as the scale, and typical masses for the parts used." },
+            { table: [
+              ["Wingspan", "≈ 1.0 m"],
+              ["Chord (constant along the span)", "≈ 180 mm"],
+              ["Leading-edge sweep", "≈ 23°"],
+              ["Wing area", "≈ 0.18 m²"],
+              ["Aspect ratio", "≈ 5.6"],
+              ["All-up mass", "≈ 0.5 kg"],
+              ["Wing loading", "≈ 28 g/dm²"],
+              ["Neutral point", "≈ 151 mm behind the nose"],
+              ["Balance point (CG)", "≈ 133–142 mm behind the nose (5–10% static margin)"],
+              ["Stall speed", "≈ 7.5–8 m/s"],
+            ] },
+          ],
+          methodLabel: "Show the calculations",
+          methodCloseLabel: "Hide the calculations",
+          method: [
+            {
+              title: "Geometry from the photos",
+              body: [
+                "The winglet root edge is 180 mm long and is cut to fit the wing tip, so the tip chord is 180 mm. In the top-view photos the chord stays almost constant along the span, and the span is about 5.5 chord lengths, which gives a span of about 1.0 m. The angle between the two leading edges gives a sweep of about 23°.",
+                { math: String.raw`S = b \cdot c = 1.0 \times 0.18 = 0.18\ \text{m}^2 \qquad AR = \frac{b^2}{S} = \frac{1.0^2}{0.18} \approx 5.6` },
+              ],
+            },
+            {
+              title: "Mean aerodynamic chord (MAC)",
+              body: [
+                "For a constant-chord swept wing, the MAC equals the chord (180 mm) and lies halfway along each half-span, at y = b/4 = 250 mm. Because of the sweep, its leading edge sits behind the nose by:",
+                { math: String.raw`x_{MAC} = \frac{b}{4}\tan\Lambda = 250 \cdot \tan 23^\circ \approx 106\ \text{mm}` },
+              ],
+            },
+            {
+              title: "Neutral point",
+              body: [
+                "The aerodynamic centre lies at about 25% of the MAC. For a wing without a tail, this is the neutral point of the whole aircraft:",
+                { math: String.raw`x_{NP} = x_{MAC} + 0.25\,c = 106 + 45 \approx 151\ \text{mm}` },
+              ],
+            },
+            {
+              title: "Balance point and static margin",
+              body: [
+                "A static margin (SM) of 5–10% of the MAC is a common starting point for a flying wing:",
+                { math: String.raw`x_{CG} = x_{NP} - SM \cdot c = 151 - (0.05 \ldots 0.10) \cdot 180 \approx 133 \ldots 142\ \text{mm}` },
+                { list: [
+                  "CG further forward: more stable, but needs more up-elevon and lands faster.",
+                  "CG closer to the neutral point: more agile, but less forgiving.",
+                  "CG behind the neutral point: unstable in pitch and very hard to fly.",
+                ] },
+              ],
+            },
+            {
+              title: "Mass, wing loading and stall speed",
+              body: [
+                "Estimated mass from typical parts: airframe about 130 g, battery 110–180 g, motor 50–70 g, ESC about 30 g, receiver and two micro servos about 30 g, wiring, pushrods and tape about 50 g. That gives about 0.45–0.5 kg; the calculations use 0.5 kg.",
+                { math: String.raw`\frac{W}{S} = \frac{0.5\ \text{kg}}{0.18\ \text{m}^2} \approx 2.8\ \text{kg/m}^2 = 28\ \text{g/dm}^2` },
+                "With a maximum lift coefficient of about 0.7–0.8 for this simple wing section:",
+                { math: String.raw`V_s = \sqrt{\frac{2\,m\,g}{\rho\,S\,C_{L,max}}} = \sqrt{\frac{2 \cdot 0.5 \cdot 9.81}{1.225 \cdot 0.18 \cdot 0.8}} \approx 7.5\ \text{m/s}` },
+                { note: "With C<sub>L,max</sub> = 0.7 the stall speed rises to about 8 m/s (about 29 km/h)." },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    /* ------------------------------------------------------------------
+       SECTION 4: EDUCATION
        Each { ... } is one degree. Copy a block to add one, delete to remove.
        ------------------------------------------------------------------ */
     {
