@@ -2,7 +2,7 @@
 
 ## Editing the content
 
-Everything you see on the page lives in **`content.js`**. You don't need to touch the other files.
+Everything you see on the page lives in **`content.js`**. 
 
 - **Add a project:** copy a whole `{ ... }` project block, paste it below another one, and change the text.
 - **Remove a project:** delete its `{ ... }` block.
