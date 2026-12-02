@@ -37,8 +37,9 @@ const PORTFOLIO = {
     name: "Krishna Panja",
     title: "Mechanical Engineer, M.Eng",
     intro:
-      "I work on FEM, co-simulation in MATLAB/Simulink and CAD design. " +
-      "This site shows my Master's thesis at MENCK and a selection of my CAD projects.",
+      "I work on Mechanical calculations, co-simulation in MATLAB/Simulink, and CAD design. " +
+      "This site shows my Master's thesis at MENCK and a selection of my projects. "+
+      " I always have fun doing projects and exploring new things, so I started doing my projects on my own along with academic projects.",
     email: "pdvnkrishna@gmail.com",
     linkedin: "https://www.linkedin.com/in/krishna-panja-24a368194",
 
@@ -54,11 +55,11 @@ const PORTFOLIO = {
   sections: [
 
     /* ------------------------------------------------------------------
-       SECTION 1: SIMULATION
+       SECTION 1: Structural Analysis
        ------------------------------------------------------------------ */
     {
-      id: "simulation",
-      title: "Simulation",
+      id: "Structural Mechanics",
+      title: "Structural Mechanics",
       intro: [],
       projects: [
         {
