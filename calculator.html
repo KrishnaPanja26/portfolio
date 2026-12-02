@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-frame wall bracket – screw sizing calculator | Krishna Panja</title>
+<meta name="description" content="Interactive hand calculation: self-weight of a wall-mounted E-frame, bending moment at the wall, screw tension and shear, and screw size selection with von Mises.">
+<style>
+  :root {
+    --bg: #f5f4ef; --card: #ffffff; --ink: #1d1d1b; --muted: #66655f; --line: #dedcd3;
+    --accent: #c2410c; --accent-soft: #fbeee6; --steel: #8d9196; --steel-dark: #5c6066;
+    --ok: #15803d; --ok-soft: #e6f4eb; --bad: #b91c1c; --bad-soft: #fcebeb;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151513; --card: #1f1f1c; --ink: #ecebe6; --muted: #a3a19a; --line: #34332f;
+      --accent: #f08a4b; --accent-soft: #3a2519; --steel: #7d8187; --steel-dark: #b4b8bd;
+      --ok: #4ade80; --ok-soft: #173322; --bad: #f87171; --bad-soft: #3a1c1c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 32px 20px 8px; }
+  .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .back:hover { color: var(--accent); }
+  .eyebrow { margin: 18px 0 4px; color: var(--accent); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
+  h1 { margin: 0 0 10px; font-size: clamp(24px, 4vw, 34px); line-height: 1.2; }
+  h2 { margin: 0 0 12px; font-size: 18px; }
+  h3 { margin: 0 0 8px; font-size: 15px; color: var(--muted); font-weight: 600; }
+  .lede { max-width: 760px; color: var(--muted); margin: 0; }
+  .grid { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 20px; padding-top: 20px; padding-bottom: 20px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .stack > * + * { margin-top: 16px; }
+  svg text { fill: var(--ink); font-family: system-ui, sans-serif; }
+  .arm, .bb { fill: var(--steel); }
+  .arm-hit { cursor: pointer; }
+  .arm-hit:focus { outline: none; }
+  .arm-hit:focus-visible .arm { stroke: var(--accent); stroke-width: 2; }
+  .arm.sel { fill: var(--accent); }
+  .seg { display: flex; gap: 6px; margin-top: 10px; }
+  .seg button { flex: 1; padding: 9px 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; font: inherit; font-size: 14px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-weight: 600; margin-bottom: 8px; font-size: 15px; }
+  .field { display: grid; grid-template-columns: 1fr 120px; gap: 4px 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+  .field label { font-size: 14px; }
+  .field .hint { grid-column: 1 / -1; font-size: 12px; color: var(--muted); margin-top: -4px; }
+  .inp { position: relative; }
+  .inp input { width: 100%; padding: 7px 44px 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: 14px var(--mono); }
+  .inp input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .inp .unit { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--muted); pointer-events: none; }
+  .tag { font-size: 11px; color: var(--muted); margin-left: 6px; }
+  .err { grid-column: 1 / -1; color: var(--bad); font-size: 13px; }
+  .btn { margin-top: 14px; width: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .step { border-left: 3px solid var(--accent); }
+  .step-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .num { font: 600 13px var(--mono); color: var(--accent); }
+  .row { display: grid; grid-template-columns: 112px 1fr auto; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); align-items: baseline; font-size: 14px; }
+  .row:first-of-type { border-top: 0; }
+  .sym { color: var(--muted); }
+  .eq { font-family: var(--mono); font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+  .val { font: 600 14px var(--mono); white-space: nowrap; text-align: right; }
+  .u { font-weight: 400; color: var(--muted); margin-left: 4px; font-size: 12px; }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr auto; } .eq { grid-column: 1 / -1; order: 3; } }
+  .banner { padding: 14px 16px; border-radius: 10px; margin-bottom: 14px; font-size: 15px; }
+  .banner.ok { background: var(--ok-soft); color: var(--ok); }
+  .banner.bad { background: var(--bad-soft); color: var(--bad); }
+  .banner b { font-size: 18px; }
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; }
+  td { font-family: var(--mono); }
+  tr.best td { background: var(--ok-soft); font-weight: 600; }
+  .pass { color: var(--ok); } .fail { color: var(--bad); }
+  .bar { display: inline-block; height: 6px; border-radius: 3px; background: var(--ok); vertical-align: middle; }
+  .bar.over { background: var(--bad); }
+  .note { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+  details summary { cursor: pointer; font-weight: 600; }
+  details ul { padding-left: 20px; margin: 10px 0 0; }
+  details li { margin: 6px 0; }
+  code { font-family: var(--mono); font-size: 13px; background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+  footer { color: var(--muted); font-size: 13px; padding: 10px 20px 40px; }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <a class="back" href="../">← Back to portfolio</a>
+  <p class="eyebrow">Structural hand calculation · Interactive</p>
+  <h1>Wall-mounted E-frame: screw sizing calculator</h1>
+  <p class="lede">Three cantilever arms, joined at their far ends by a back bar, are screwed to a wall. This tool follows the load path step by step: self-weight → load on each arm → moment at the wall → force in each screw → smallest screw that works. Pick an arm, change any value, or leave a field empty to use its default.</p>
+</header>
+
+<main class="wrap grid">
+  <section class="stack">
+    <div class="card">
+      <h2>1. Select the arm</h2>
+      <svg viewBox="0 0 340 258" width="100%" role="group" aria-label="Top view of the E-frame. Select an arm.">
+        <defs>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="var(--steel)" stroke-width="2"/>
+          </pattern>
+        </defs>
+        <rect x="12" y="14" width="18" height="222" fill="url(#hatch)" stroke="var(--steel)" stroke-width="1"/>
+        <text x="21" y="252" text-anchor="middle" font-size="12">wall</text>
+        <g class="arm-hit" data-arm="outer" tabindex="0" role="button" aria-label="Outer arm 1">
+          <text x="160" y="31" text-anchor="middle" font-size="12">Arm 1 (outer)</text>
+          <rect class="arm" data-k="outer" x="30" y="37" width="262" height="16" rx="2"/>
+        </g>
+        <g class="arm-hit" data-arm="middle" tabindex="0" role="button" aria-label="Middle arm 2">
+          <text x="160" y="111" text-anchor="middle" font-size="12">Arm 2 (middle)</text>
+          <rect class="arm" data-k="middle" x="30" y="117" width="262" height="16" rx="2"/>
+        </g>
+        <g class="arm-hit" data-arm="outer" tabindex="0" role="button" aria-label="Outer arm 3">
+          <text x="160" y="191" text-anchor="middle" font-size="12">Arm 3 (outer)</text>
+          <rect class="arm" data-k="outer" x="30" y="197" width="262" height="16" rx="2"/>
+        </g>
+        <rect class="bb" x="292" y="37" width="16" height="176" rx="2"/>
+        <text x="300" y="232" text-anchor="middle" font-size="12">back bar</text>
+      </svg>
+      <div class="seg" role="group" aria-label="Arm">
+        <button type="button" data-arm="outer" aria-pressed="false">Outer arm (1 / 3)</button>
+        <button type="button" data-arm="middle" aria-pressed="true">Middle arm (2)</button>
+      </div>
+      <p class="note">Top view, not to scale. Arms 1 and 3 carry identical loads.</p>
+    </div>
+
+    <div class="card">
+      <h2>2. Input values</h2>
+      <fieldset id="fs-frame"><legend>Frame (solid square steel bar)</legend></fieldset>
+      <fieldset id="fs-plate" style="margin-top:16px"><legend>End plate and screws</legend></fieldset>
+      <button type="button" class="btn" id="reset">Reset all to defaults</button>
+    </div>
+  </section>
+
+  <section class="stack" id="results" aria-live="polite"></section>
+</main>
+
+<section class="wrap" style="padding-bottom:20px">
+  <div class="card">
+    <details>
+      <summary>Method and assumptions</summary>
+      <ul>
+        <li><b>Loads:</b> self-weight of all bars, plus an optional extra load F at the centre of the back bar (directly over the middle arm).</li>
+        <li><b>Back bar split:</b> each half of the back bar is treated as simply supported between two arm tips, so each end gets half of it. Outer tips get <code>W_h/2</code>, the middle tip gets <code>W_h/2 + W_h/2</code>. A continuous back bar on stiff arms would put somewhat more on the middle arm.</li>
+        <li><b>Each arm is a cantilever</b> with its own end plate and screws. Moment at the wall: own weight at <code>l/2</code> plus tip load at <code>l</code>. Shear at the wall: own weight plus tip load.</li>
+        <li><b>Screw tension:</b> the plate is rigid and tips about its bottom edge. Each screw stretches in proportion to its distance from that edge, so <code>F ∝ y</code>. Moment balance <code>M = n·F₁·y₁ + n·F₂·y₂</code> gives <code>F₁ = M·y₁ / (n·(y₁² + y₂²))</code>. The compression is carried by the plate pressing on the wall.</li>
+        <li><b>Screw shear:</b> shared equally by all <code>2n</code> screws.</li>
+        <li><b>Screw check:</b> the upper screws are in tension and shear at the same time. They are combined with the von Mises equivalent stress <code>σ_v = √(σ² + 3τ²)</code>, which suits ductile steel screws, and compared with the allowable stress on the tensile stress area <code>A_s</code> (ISO metric coarse thread).</li>
+        <li><b>Not included:</b> preload, prying from a flexible plate, fatigue, dynamic loads, and the strength of the wall anchors or wall material. This is a first-principles hand calculation for learning and preliminary sizing, not a certified design.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<footer class="wrap">Krishna Panja · Mechanical engineer · Hand calculation built from beam theory and bolt-group equilibrium</footer>
+
+<script>
+const FIELDS = [
+  { k: 'a',  fs: 'frame', label: 'Bar side a',            unit: 'mm',    def: 80 },
+  { k: 'l',  fs: 'frame', label: 'Arm length l',          unit: 'mm',    def: 1000 },
+  { k: 'Lb', fs: 'frame', label: 'Back bar length L_b',   unit: 'mm',    def: 2000, hint: 'Middle arm sits at its centre' },
+  { k: 'rho',fs: 'frame', label: 'Density ρ',             unit: 'kg/m³', def: 7850 },
+  { k: 'g',  fs: 'frame', label: 'Gravity g',             unit: 'm/s²',  def: 9.81 },
+  { k: 'F',  fs: 'frame', label: 'Extra load F',          unit: 'N',     def: 0, zeroOk: true, hint: 'At back bar centre, over the middle arm' },
+  { k: 'y1', fs: 'plate', label: 'Upper row y₁',          unit: 'mm',    def: 130, hint: 'Distance from plate bottom edge' },
+  { k: 'y2', fs: 'plate', label: 'Lower row y₂',          unit: 'mm',    def: 30, zeroOk: true },
+  { k: 'n',  fs: 'plate', label: 'Screws per row n',      unit: 'pcs',   def: 2, int: true, hint: 'Two rows, so 2n screws per arm' },
+  { k: 'sa', fs: 'plate', label: 'Allowable stress',      unit: 'MPa',   def: 160, hint: 'For the screw, incl. safety factor' }
+];
+
+const SCREWS = [
+  ['M4', 8.78], ['M5', 14.2], ['M6', 20.1], ['M8', 36.6], ['M10', 58.0],
+  ['M12', 84.3], ['M16', 157], ['M20', 245], ['M24', 353]
+];
+
+let arm = 'middle';
+
+const fmt = (x, d = 2) => Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+function buildFields() {
+  FIELDS.forEach(f => {
+    const wrap = document.createElement('div');
+    wrap.className = 'field';
+    wrap.innerHTML =
+      `<label for="in-${f.k}">${f.label}<span class="tag" id="tag-${f.k}">default</span></label>` +
+      `<div class="inp"><input id="in-${f.k}" inputmode="decimal" placeholder="${f.def}" autocomplete="off"><span class="unit">${f.unit}</span></div>` +
+      (f.hint ? `<div class="hint">${f.hint}</div>` : '') +
+      `<div class="err" id="err-${f.k}" hidden></div>`;
+    document.getElementById('fs-' + f.fs).appendChild(wrap);
+    wrap.querySelector('input').addEventListener('input', update);
+  });
+}
+
+function readInputs() {
+  const v = {}; let ok = true;
+  FIELDS.forEach(f => {
+    const el = document.getElementById('in-' + f.k);
+    const err = document.getElementById('err-' + f.k);
+    const tag = document.getElementById('tag-' + f.k);
+    const raw = el.value.trim().replace(',', '.');
+    err.hidden = true; err.textContent = '';
+    if (raw === '') { v[f.k] = f.def; tag.hidden = false; return; }
+    tag.hidden = true;
+    const x = Number(raw);
+    let msg = '';
+    if (!isFinite(x)) msg = 'Enter a number.';
+    else if (f.zeroOk ? x < 0 : x <= 0) msg = f.zeroOk ? 'Must be 0 or more.' : 'Must be greater than 0.';
+    else if (f.int && !Number.isInteger(x)) msg = 'Must be a whole number.';
+    if (msg) { err.textContent = msg; err.hidden = false; ok = false; }
+    v[f.k] = x;
+  });
+  if (ok && v.y2 >= v.y1) {
+    const err = document.getElementById('err-y2');
+    err.textContent = 'y₂ must be smaller than y₁ (lower row is closer to the edge).';
+    err.hidden = false; ok = false;
+  }
+  return ok ? v : null;
+}
+
+function solve(v, which) {
+  const A = v.a * v.a;                              // mm²
+  const w = A * v.l * 1e-9 * v.rho * v.g;           // N, one arm
+  const Wb = A * v.Lb * 1e-9 * v.rho * v.g;         // N, back bar
+  const Wh = Wb / 2;                                // N, half back bar
+  const P = which === 'middle' ? Wh / 2 + Wh / 2 + v.F : Wh / 2;  // tip load, N
+  const V = w + P;                                  // shear at wall, N
+  const M = w * v.l / 2 + P * v.l;                  // N·mm
+  const sigB = 6 * M / Math.pow(v.a, 3);            // MPa
+  const nTot = 2 * v.n;
+  const Vs = V / nTot;                              // shear per screw, N
+  const F1 = M * v.y1 / (v.n * (v.y1 * v.y1 + v.y2 * v.y2));
+  const F2 = F1 * v.y2 / v.y1;
+  const C = v.n * (F1 + F2);
+  const table = SCREWS.map(([name, As]) => {
+    const s = F1 / As, t = Vs / As, sv = Math.sqrt(s * s + 3 * t * t);
+    return { name, As, s, t, sv, util: sv / v.sa, pass: sv <= v.sa };
+  });
+  const best = table.find(r => r.pass) || null;
+  return { w, Wb, Wh, P, V, M, sigB, nTot, Vs, F1, F2, C, table, best };
+}
+
+function row(sym, eq, val, unit) {
+  return `<div class="row"><div class="sym">${sym}</div><div class="eq">${eq}</div><div class="val">${val}<span class="u">${unit}</span></div></div>`;
+}
+
+function render(v) {
+  const out = document.getElementById('results');
+  if (!v) {
+    out.innerHTML = `<div class="card"><div class="banner bad">Fix the highlighted input to see results.</div></div>`;
+    return;
+  }
+  const r = solve(v, arm);
+  const ro = solve(v, 'outer'), rm = solve(v, 'middle');
+  const lm = v.l / 1000;
+  const name = arm === 'middle' ? 'middle arm (2)' : 'outer arm (1 / 3)';
+  const critical = rm.M >= ro.M ? 'middle' : 'outer';
+  const Pexpr = arm === 'middle'
+    ? `W_h/2 + W_h/2 + F = ${fmt(r.Wh / 2)} + ${fmt(r.Wh / 2)} + ${fmt(v.F)}`
+    : `W_h/2 = ${fmt(r.Wh)} / 2`;
+
+  const totalMoments = (3 * r.w * v.l / 2 + (r.Wb + v.F) * v.l) / 1000;
+  const sumArms = (2 * ro.M + rm.M) / 1000;
+  const checkM = v.n * r.F1 * v.y1 + v.n * r.F2 * v.y2;
+
+  const tableRows = r.table.map(t => {
+    const cls = r.best && t.name === r.best.name ? ' class="best"' : '';
+    const w = Math.min(t.util, 1) * 60;
+    return `<tr${cls}><td>${t.name}</td><td>${fmt(t.As, 1)}</td><td>${fmt(t.s, 1)}</td><td>${fmt(t.t, 1)}</td><td>${fmt(t.sv, 1)}</td>` +
+      `<td><span class="bar${t.pass ? '' : ' over'}" style="width:${w}px"></span> ${fmt(t.util * 100, 0)}%</td>` +
+      `<td class="${t.pass ? 'pass' : 'fail'}">${t.pass ? 'OK' : 'fails'}</td></tr>`;
+  }).join('');
+
+  const banner = r.best
+    ? `<div class="banner ok">Smallest screw that works: <b>${r.best.name}</b> · σ_v = ${fmt(r.best.sv, 1)} MPa ≤ ${fmt(v.sa, 0)} MPa (${fmt(r.best.util * 100, 0)}% used)</div>`
+    : `<div class="banner bad">No size up to M24 passes. Use more screws, a taller plate (larger y₁), or a stronger grade.</div>`;
+
+  const len1 = 90, len2 = Math.max(10, 90 * r.F2 / r.F1);
+
+  out.innerHTML = `
+  <div class="card">
+    <h2>Results for the ${name}</h2>
+    <p class="note" style="margin:0">${critical === arm ? 'This is the critical (most loaded) arm.' : `The ${critical} arm is more heavily loaded. Design all screws for that one.`}</p>
+  </div>
+
+  <div class="card step">
+    <div class="step-head"><span class="num">01</span><h2 style="margin:0">Weights</h2></div>
+    ${row('w (one arm)', `a² · l · ρ · g`, fmt(r.w), 'N')}
+    ${row('W_b (back bar)', `a² · L_b · ρ · g`, fmt(r.Wb), 'N')}
+    ${row('W_h (half bar)', `W_b / 2`, fmt(r.Wh), 'N')}
+  </div>
+
+  <div class="card step">
+    <div class="step-head"><span class="num">02</span><h2 style="margin:0">Loads on this arm</h2></div>
+    ${row('P (tip load)', Pexpr, fmt(r.P), 'N')}
+    ${row('V (shear at wall)', `w + P = ${fmt(r.w)} + ${fmt(r.P)}`, fmt(r.V), 'N')}
+  </div>
+
+  <div class="card step">
+    <div class="step-head"><span class="num">03</span><h2 style="margin:0">Moment and bending stress at the wall</h2></div>
+    ${row('M', `w·l/2 + P·l = ${fmt(r.w)}×${fmt(lm, 3)}/2 + ${fmt(r.P)}×${fmt(lm, 3)}`, fmt(r.M / 1000), 'N·m')}
+    ${row('σ_b (arm)', `M·y/I = 6M/a³`, fmt(r.sigB), 'MPa')}
+  </div>
+
+  <div class="card step">
+    <div class="step-head"><span class="num">04</span><h2 style="margin:0">Screw forces</h2></div>
+    <div>
+      <div>
+        ${row('Shear / screw', `V / (2n) = ${fmt(r.V)} / ${r.nTot}`, fmt(r.Vs), 'N')}
+        ${row('F₁ (upper)', `M·y₁ / (n·(y₁² + y₂²))`, fmt(r.F1), 'N')}
+        ${row('F₂ (lower)', `F₁ · y₂/y₁`, fmt(r.F2), 'N')}
+        ${row('C (wall contact)', `n·(F₁ + F₂)`, fmt(r.C), 'N')}
+        ${row('Check', `n·F₁·y₁ + n·F₂·y₂`, fmt(checkM / 1000), 'N·m')}
+      </div>
+      <svg viewBox="0 0 340 230" width="100%" style="max-width:440px;display:block;margin:12px auto 0" role="img" aria-label="End plate side view with screw forces">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <rect x="20" y="20" width="34" height="190" fill="url(#hatch)" stroke="var(--steel)" stroke-width="1"/>
+        <rect x="54" y="28" width="12" height="172" fill="var(--steel-dark)"/>
+        <rect x="66" y="98" width="184" height="34" fill="var(--steel)"/>
+        <line x1="28" y1="52" x2="70" y2="52" stroke="var(--ink)" stroke-width="3"/>
+        <line x1="28" y1="172" x2="70" y2="172" stroke="var(--ink)" stroke-width="3"/>
+        <line x1="${78 + len1}" y1="52" x2="76" y2="52" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#ah)"/>
+        <text x="${84 + len1}" y="56" font-size="12">F₁ = ${fmt(r.F1, 0)} N</text>
+        <line x1="${78 + len2}" y1="172" x2="76" y2="172" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ah)"/>
+        <text x="${84 + len2}" y="176" font-size="12">F₂ = ${fmt(r.F2, 0)} N</text>
+        <text x="158" y="90" text-anchor="middle" font-size="12">M = ${fmt(r.M / 1000)} N·m</text>
+        <circle cx="60" cy="200" r="4" fill="var(--accent)"/>
+        <text x="72" y="222" font-size="12">tipping edge</text>
+        <line x1="66" y1="200" x2="322" y2="200" stroke="var(--muted)" stroke-width="0.6" stroke-dasharray="3 3"/>
+        <line x1="270" y1="52" x2="300" y2="52" stroke="var(--muted)" stroke-width="0.6" stroke-dasharray="3 3"/>
+        <line x1="270" y1="172" x2="322" y2="172" stroke="var(--muted)" stroke-width="0.6" stroke-dasharray="3 3"/>
+        <line x1="300" y1="196" x2="300" y2="56" stroke="var(--muted)" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <text x="294" y="130" text-anchor="end" font-size="12">y₁</text>
+        <line x1="322" y1="196" x2="322" y2="176" stroke="var(--muted)" stroke-width="1" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <text x="328" y="190" font-size="12">y₂</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card step">
+    <div class="step-head"><span class="num">05</span><h2 style="margin:0">Screw size (upper screw, tension + shear)</h2></div>
+    ${banner}
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Size</th><th>A_s mm²</th><th>σ MPa</th><th>τ MPa</th><th>σ_v MPa</th><th>Use</th><th></th></tr></thead>
+      <tbody>${tableRows}</tbody>
+    </table></div>
+    <p class="note">σ = F₁/A_s, τ = shear per screw / A_s, σ_v = √(σ² + 3τ²) (von Mises), allowable ${fmt(v.sa, 0)} MPa.</p>
+  </div>
+
+  <div class="card">
+    <h3>Arm comparison</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Arm</th><th>Tip load N</th><th>V N</th><th>M N·m</th><th>F₁ N</th><th>Screw</th></tr></thead>
+      <tbody>
+        <tr${arm === 'outer' ? ' class="best"' : ''}><td>Outer (1 / 3)</td><td>${fmt(ro.P)}</td><td>${fmt(ro.V)}</td><td>${fmt(ro.M / 1000)}</td><td>${fmt(ro.F1, 1)}</td><td>${ro.best ? ro.best.name : '–'}</td></tr>
+        <tr${arm === 'middle' ? ' class="best"' : ''}><td>Middle (2)</td><td>${fmt(rm.P)}</td><td>${fmt(rm.V)}</td><td>${fmt(rm.M / 1000)}</td><td>${fmt(rm.F1, 1)}</td><td>${rm.best ? rm.best.name : '–'}</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Whole-frame check: M₁ + M₂ + M₃ = ${fmt(sumArms)} N·m, and the moment of all weights about the wall = ${fmt(totalMoments)} N·m ${Math.abs(sumArms - totalMoments) < 0.01 ? '✓' : '✗'}</p>
+  </div>`;
+}
+
+function setArm(a) {
+  arm = a;
+  document.querySelectorAll('.arm').forEach(el => el.classList.toggle('sel', el.dataset.k === a));
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.arm === a)));
+  update();
+}
+
+function update() { render(readInputs()); }
+
+buildFields();
+document.querySelectorAll('.arm-hit').forEach(g => {
+  g.addEventListener('click', () => setArm(g.dataset.arm));
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setArm(g.dataset.arm); } });
+});
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setArm(b.dataset.arm)));
+document.getElementById('reset').addEventListener('click', () => {
+  FIELDS.forEach(f => { document.getElementById('in-' + f.k).value = ''; });
+  update();
+});
+setArm('middle');
+</script>
+</body>
+</html>
